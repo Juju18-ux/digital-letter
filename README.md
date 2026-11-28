@@ -25,13 +25,13 @@ Then open <http://localhost:8000>.
 
 ## Deploy to Firebase Hosting
 
-From this folder:
+From this folder, deploy to the existing `digiletter` Hosting site:
 
 ```powershell
 npm install -g firebase-tools
 firebase login
-firebase init hosting
-firebase deploy --only hosting
+firebase use digiletter-d83a4
+firebase deploy --only hosting:digiletter
 ```
 
-During `firebase init hosting`, select the Firebase project, use `.` as the public directory, and do not configure the site as a single-page app. This project is a static front-end, so no build command is needed.
+The site URL is <https://digiletter.web.app>. This project is a static front-end, so no build command is needed.
