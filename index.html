@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Letter Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-board="cork" data-paper="blush-crumple" data-font="google-sans" data-mode="edit" data-stage="envelope">
+  <!-- SVG Filters & Reusable Textures -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="cork-grain" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" seed="7" result="noise" />
+        <feColorMatrix
+          type="matrix"
+          values="0.35 0 0 0 0.55
+                  0.25 0 0 0 0.36
+                  0.14 0 0 0 0.2
+                  0 0 0 0.36 0"
+        />
+      </filter>
+      <filter id="paper-crumple" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="turbulence" baseFrequency="0.03" numOctaves="4" seed="14" result="crumple" />
+        <feDiffuseLighting in="crumple" lighting-color="#fff8f6" surfaceScale="1.5" result="light">
+          <feDistantLight azimuth="48" elevation="62" />
+        </feDiffuseLighting>
+        <feColorMatrix
+          type="matrix"
+          values="1 0 0 0 0
+                  0 0.96 0 0 0
+                  0 0 0.95 0 0
+                  0 0 0 0.15 0"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Celebration Hearts Burst Layer -->
+  <div class="celebration-layer" id="celebration-layer" aria-hidden="true"></div>
+
+  <!-- Stage 1: Animated Wax-Sealed Envelope -->
+  <section class="envelope-gate" id="envelope-gate" aria-label="Sealed digital letter">
+    <div class="envelope-desk-bg" aria-hidden="true"></div>
+    <div class="envelope-stage">
+      <div class="envelope-shadow" aria-hidden="true"></div>
+      <div class="envelope-object" id="envelope-object">
+        <div class="envelope-back"></div>
+
+        <!-- Letter Card Peeking Out During Opening -->
+        <div class="envelope-peek-card" aria-hidden="true">
+          <p class="peek-occasion" id="peek-occasion">A Keepsake Note</p>
+          <p class="peek-preview" id="peek-preview"></p>
+        </div>
+
+        <div class="envelope-pocket">
+          <div class="pocket-left"></div>
+          <div class="pocket-right"></div>
+          <div class="pocket-bottom"></div>
+        </div>
+
+        <div class="envelope-address">
+          <span class="env-to-caption">For</span>
+          <p class="env-recipient-name" id="env-recipient-name">Someone Special</p>
+        </div>
+
+        <div class="envelope-flap">
+          <div class="flap-front"></div>
+          <div class="flap-liner"></div>
+        </div>
+
+        <button id="wax-seal-btn" class="wax-seal" type="button" aria-label="Break wax seal to open letter">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="sealGrad" cx="34%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#c94b54" />
+                <stop offset="58%" stop-color="#9e2a33" />
+                <stop offset="100%" stop-color="#6b1820" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M50,6 C62,5 73,9 81,16 C90,23 95,35 94,48 C96,60 91,73 82,82 C73,91 61,95 49,94 C36,96 24,90 16,81 C8,72 5,60 6,47 C5,34 11,22 20,14 C29,7 39,7 50,6 Z"
+              fill="url(#sealGrad)"
+            />
+            <circle cx="50" cy="50" r="29" fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="1.2" />
+            <path d="M50 61s-10.5-6.8-10.5-14.2a6.2 6.2 0 0 1 10.5-4.3 6.2 6.2 0 0 1 10.5 4.3C60.5 54.2 50 61 50 61Z" fill="rgba(255,235,235,0.9)" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="envelope-hint">Tap the wax seal to open</p>
+      <button type="button" id="skip-to-edit-btn" class="envelope-skip-link">
+        Skip straight to customize
+      </button>
+    </div>
+  </section>
+
+  <!-- Stage 2: Tri-Fold Scrapbook Spread -->
+  <main class="scrapbook-board" id="scrapbook-board" aria-hidden="true">
+    <div class="board-grain" aria-hidden="true"></div>
+
+    <!-- Left Panel: 3 Taped Polaroid Photos -->
+    <section class="panel panel-left" aria-label="Polaroid memories">
+      <div class="polaroid-stack">
+        <!-- Polaroid 1 -->
+        <div class="polaroid-card tilt-1 content-reveal" data-slot="0">
+          <span class="tape-strip tape-top" aria-hidden="true"></span>
+          <div class="polaroid-frame" tabindex="0" role="button" aria-label="Upload photo 1">
+            <img class="polaroid-img" id="polaroid-img-0" alt="Memory photo 1" hidden />
+            <div class="polaroid-placeholder" id="polaroid-ph-0">
+              <svg class="doodle-bg" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M35 112 C32 76 38 42 58 40 C78 38 86 72 82 112" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="51" cy="60" r="2" fill="currentColor" />
+                <circle cx="65" cy="59" r="2" fill="currentColor" />
+                <path d="M54 67 Q59 71 63 66" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V4m0 0-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span class="upload-copy">Drop image or browse</span>
+            </div>
+            <button type="button" class="remove-photo-btn" data-remove-slot="0" title="Remove photo" hidden>&times;</button>
+          </div>
+          <input
+            type="text"
+            class="polaroid-caption"
+            id="polaroid-cap-0"
+            maxlength="32"
+            placeholder="add caption..."
+            aria-label="Photo 1 caption"
+          />
+          <input type="file" class="file-input-hidden" data-file-slot="0" accept="image/*" />
+        </div>
+
+        <!-- Polaroid 2 (with red paper heart) -->
+        <div class="polaroid-card tilt-2 content-reveal" data-slot="1">
+          <span class="tape-strip tape-top" aria-hidden="true"></span>
+          <svg class="paper-heart heart-on-photo" viewBox="0 0 32 30" aria-hidden="true">
+            <path d="M16 27.5S3 19.3 3 9.8A7 7 0 0 1 16 5.6a7 7 0 0 1 13 4.2c0 9.5-13 17.7-13 17.7Z" />
+          </svg>
+          <div class="polaroid-frame" tabindex="0" role="button" aria-label="Upload photo 2">
+            <img class="polaroid-img" id="polaroid-img-1" alt="Memory photo 2" hidden />
+            <div class="polaroid-placeholder" id="polaroid-ph-1">
+              <svg class="doodle-bg" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M38 112 C34 78 40 44 60 44 C78 44 82 78 78 112" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="54" cy="63" r="2" fill="currentColor" />
+                <circle cx="67" cy="63" r="2" fill="currentColor" />
+                <path d="M84 74 L92 62" stroke="#c85361" stroke-width="2" stroke-linecap="round" />
+                <circle cx="94" cy="59" r="5" fill="#d95c6c" opacity="0.5" />
+              </svg>
+              <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V4m0 0-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span class="upload-copy">Drop image or browse</span>
+            </div>
+            <button type="button" class="remove-photo-btn" data-remove-slot="1" title="Remove photo" hidden>&times;</button>
+          </div>
+          <input
+            type="text"
+            class="polaroid-caption"
+            id="polaroid-cap-1"
+            maxlength="32"
+            placeholder="add caption..."
+            aria-label="Photo 2 caption"
+          />
+          <input type="file" class="file-input-hidden" data-file-slot="1" accept="image/*" />
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid-card tilt-3 content-reveal" data-slot="2">
+          <span class="tape-strip tape-top" aria-hidden="true"></span>
+          <div class="polaroid-frame" tabindex="0" role="button" aria-label="Upload photo 3">
+            <img class="polaroid-img" id="polaroid-img-2" alt="Memory photo 3" hidden />
+            <div class="polaroid-placeholder" id="polaroid-ph-2">
+              <svg class="doodle-bg" viewBox="0 0 120 120" aria-hidden="true">
+                <path d="M40 112 C38 76 42 42 60 40 C78 38 82 72 80 112" fill="none" stroke="currentColor" stroke-width="2" />
+                <circle cx="54" cy="60" r="2" fill="currentColor" />
+                <circle cx="67" cy="60" r="2" fill="currentColor" />
+                <path d="M57 68 Q61 72 65 68" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+              <svg class="upload-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 15V4m0 0-4 4m4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span class="upload-copy">Drop image or browse</span>
+            </div>
+            <button type="button" class="remove-photo-btn" data-remove-slot="2" title="Remove photo" hidden>&times;</button>
+          </div>
+          <input
+            type="text"
+            class="polaroid-caption"
+            id="polaroid-cap-2"
+            maxlength="32"
+            placeholder="add caption..."
+            aria-label="Photo 3 caption"
+          />
+          <input type="file" class="file-input-hidden" data-file-slot="2" accept="image/*" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Center Panel: Crumpled Letter Sheet -->
+    <section class="panel panel-center" aria-label="Letter sheet">
+      <article class="crumpled-letter content-reveal">
+        <div class="paper-crumple-overlay" aria-hidden="true"></div>
+        <span class="tape-strip tape-corner-tl" aria-hidden="true"></span>
+        <span class="tape-strip tape-corner-br" aria-hidden="true"></span>
+
+        <!-- Scattered Paper Hearts -->
+        <div class="paper-hearts-deco" aria-hidden="true">
+          <svg class="mini-heart mh-1" viewBox="0 0 24 22"><path d="M12 20S2 14 2 7a5 5 0 0 1 10-3 5 5 0 0 1 10 3c0 7-10 13-10 13Z" /></svg>
+          <svg class="mini-heart mh-2" viewBox="0 0 24 22"><path d="M12 20S2 14 2 7a5 5 0 0 1 10-3 5 5 0 0 1 10 3c0 7-10 13-10 13Z" /></svg>
+          <svg class="paper-heart mh-3" viewBox="0 0 32 30"><path d="M16 27.5S3 19.3 3 9.8A7 7 0 0 1 16 5.6a7 7 0 0 1 13 4.2c0 9.5-13 17.7-13 17.7Z" /></svg>
+        </div>
+
+        <div class="letter-content-wrap">
+          <!-- Salutation / Heading -->
+          <div class="heading-zone">
+            <input
+              type="text"
+              id="inline-heading-input"
+              class="inline-heading-input"
+              maxlength="70"
+              placeholder="Dearest..."
+              aria-label="Letter greeting or heading"
+            />
+            <h1 id="rendered-heading" class="rendered-heading"></h1>
+          </div>
+
+          <!-- Main Note Zone -->
+          <div class="note-zone">
+            <textarea
+              id="inline-letter-input"
+              class="inline-letter-textarea"
+              placeholder="Write your letter or heartfelt note here..."
+              maxlength="1600"
+              aria-label="Letter note"
+            ></textarea>
+            <div id="rendered-letter-body" class="rendered-letter-body"></div>
+          </div>
+
+          <!-- Interactive Question + Sketchy Hand-drawn Checkboxes -->
+          <div class="question-block" id="question-block">
+            <div class="question-hearts" aria-hidden="true">
+              <svg class="mini-heart" viewBox="0 0 24 22"><path d="M12 20S2 14 2 7a5 5 0 0 1 10-3 5 5 0 0 1 10 3c0 7-10 13-10 13Z" /></svg>
+              <svg class="mini-heart" viewBox="0 0 24 22"><path d="M12 20S2 14 2 7a5 5 0 0 1 10-3 5 5 0 0 1 10 3c0 7-10 13-10 13Z" /></svg>
+            </div>
+
+            <input
+              type="text"
+              id="inline-question-input"
+              class="inline-question-input"
+              maxlength="80"
+              aria-label="Interactive question"
+            />
+            <p id="rendered-question" class="rendered-question"></p>
+
+            <div class="checkbox-row">
+              <button type="button" class="sketch-choice" id="choice-yes-btn" aria-pressed="false">
+                <svg class="sketch-box" viewBox="0 0 28 28" aria-hidden="true">
+                  <path
+                    class="box-outline"
+                    d="M4.5 5.2 C10 4.4 18 4.9 23.2 4.6 C23.9 10.5 23.4 18 23.7 23.1 C17.5 23.8 10.2 23.2 4.8 23.6 C4.1 17.8 4.8 10.6 4.5 5.2 Z"
+                  />
+                  <path class="box-check" d="M7 14.5 L12.2 19.8 L22 8.2" />
+                </svg>
+                <span id="label-yes">Yes</span>
+              </button>
+
+              <button type="button" class="sketch-choice" id="choice-no-btn" aria-pressed="false">
+                <svg class="sketch-box" viewBox="0 0 28 28" aria-hidden="true">
+                  <path
+                    class="box-outline"
+                    d="M4.8 4.8 C11 5.4 17.5 4.2 23.4 5.1 C23.1 11 23.9 17.4 23.2 23.4 C17.2 22.9 10.8 23.8 4.6 23.1 C5.1 17.2 4.4 10.8 4.8 4.8 Z"
+                  />
+                  <path class="box-check" d="M7 14.5 L12.2 19.8 L22 8.2" />
+                </svg>
+                <span id="label-no">No</span>
+              </button>
+            </div>
+
+            <p class="answer-feedback" id="answer-feedback" aria-live="polite"></p>
+          </div>
+
+          <!-- Sign-Off Zone -->
+          <div class="signoff-row">
+            <div class="signoff-zone">
+              <textarea
+                id="inline-signoff-input"
+                class="inline-signoff-textarea"
+                placeholder="Add Sign off"
+                maxlength="140"
+                rows="2"
+                aria-label="Sign off"
+              ></textarea>
+              <div id="rendered-signoff" class="rendered-signoff"></div>
+            </div>
+            <div class="signoff-hearts" aria-hidden="true">
+              <svg class="mini-heart" viewBox="0 0 24 22"><path d="M12 20S2 14 2 7a5 5 0 0 1 10-3 5 5 0 0 1 10 3c0 7-10 13-10 13Z" /></svg>
+              <svg class="mini-heart" viewBox="0 0 24 22"><path d="M12 20S2 14 2 7a5 5 0 0 1 10-3 5 5 0 0 1 10 3c0 7-10 13-10 13Z" /></svg>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Right Panel: Dymo Song Tape + Hand-drawn Arrow + Spotify Music Card -->
+    <section class="panel panel-right" aria-label="Dedicated song">
+      <div class="song-shrine content-reveal">
+        <div class="dymo-tape-wrap">
+          <div class="dymo-tape">
+            <input
+              type="text"
+              id="inline-tape-input"
+              class="dymo-input"
+              maxlength="36"
+              aria-label="Song dedication tape label"
+            />
+            <span id="rendered-tape-label" class="dymo-text">THIS SONG REMINDS ME OF YOU ♡</span>
+          </div>
+        </div>
+
+        <svg class="curly-arrow" viewBox="0 0 140 80" aria-hidden="true">
+          <path
+            d="M16 18 C48 6 88 10 92 26 C95 39 76 43 74 31 C72 20 88 12 104 20 C118 27 116 48 106 62"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+          <path
+            d="M98 55 L106 64 L115 57"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <div class="spotify-card" id="spotify-card">
+          <div class="spotify-empty" id="spotify-empty">
+            <svg class="nib-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3l7 9-4 6H9l-4-6 7-9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M12 3v7" fill="none" stroke="currentColor" stroke-width="1.6" />
+              <circle cx="12" cy="11.5" r="1.3" fill="currentColor" />
+              <path d="M9 18h6v3H9z" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <p class="spotify-empty-title">Add Spotify Music Link</p>
+            <div class="spotify-inline-form" id="spotify-inline-form">
+              <input
+                type="url"
+                id="inline-spotify-input"
+                placeholder="Paste open.spotify.com/track/..."
+                aria-label="Spotify track or playlist link"
+              />
+              <button type="button" id="apply-spotify-btn">Embed</button>
+            </div>
+          </div>
+
+          <div class="spotify-embed-wrap" id="spotify-embed-wrap" hidden>
+            <iframe
+              id="spotify-iframe"
+              title="Spotify song player"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
+            <button type="button" id="clear-spotify-btn" class="clear-spotify-btn">Change song</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="corner-hearts" aria-hidden="true">
+        <svg class="paper-heart ch-1" viewBox="0 0 32 30"><path d="M16 27.5S3 19.3 3 9.8A7 7 0 0 1 16 5.6a7 7 0 0 1 13 4.2c0 9.5-13 17.7-13 17.7Z" /></svg>
+        <svg class="paper-heart ch-2" viewBox="0 0 32 30"><path d="M16 27.5S3 19.3 3 9.8A7 7 0 0 1 16 5.6a7 7 0 0 1 13 4.2c0 9.5-13 17.7-13 17.7Z" /></svg>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick Seal & Replay Pill + Floating Red Menu Button -->
+  <div class="floating-controls" id="floating-controls" hidden>
+    <button id="reseal-btn" class="reseal-pill" type="button" title="Close back into envelope">
+      Seal Envelope
+    </button>
+    <button
+      id="menu-fab"
+      class="menu-fab"
+      type="button"
+      aria-label="Open customization & sharing menu"
+      aria-expanded="false"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 7h14M5 12h14M5 17h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Customization & Sharing Drawer -->
+  <aside
+    class="studio-drawer"
+    id="studio-drawer"
+    aria-label="Customize & share scrapbook letter"
+    aria-hidden="true"
+  >
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-kicker">Scrapbook Studio</span>
+          <h2 id="drawer-title">Customize &amp; Share</h2>
+        </div>
+        <button id="close-drawer-btn" class="drawer-close" type="button" aria-label="Close studio">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Mode Toggle -->
+        <div class="studio-card">
+          <div class="mode-switch" role="group" aria-label="View mode">
+            <button type="button" class="mode-btn is-active" data-set-mode="edit">Edit Spread</button>
+            <button type="button" class="mode-btn" data-set-mode="view">Recipient View</button>
+          </div>
+          <p class="studio-hint">
+            Edit directly on the board, then preview <strong>Recipient View</strong> or seal it into the envelope.
+          </p>
+        </div>
+
+        <!-- Occasion Templates -->
+        <div class="studio-section">
+          <span class="studio-label">Occasion Templates</span>
+          <div class="swatch-grid">
+            <button type="button" class="theme-chip" data-starter="valentine">Valentine's</button>
+            <button type="button" class="theme-chip" data-starter="anniversary">Anniversary</button>
+            <button type="button" class="theme-chip" data-starter="wedding">Wedding</button>
+            <button type="button" class="theme-chip" data-starter="birthday">Birthday</button>
+            <button type="button" class="theme-chip" data-starter="graduation">Graduation</button>
+            <button type="button" class="theme-chip" data-starter="promotion">Promotion</button>
+            <button type="button" class="theme-chip" data-starter="childbirth">New Baby</button>
+            <button type="button" class="theme-chip" data-starter="housewarming">New Home</button>
+            <button type="button" class="theme-chip" data-starter="retirement">Retirement</button>
+            <button type="button" class="theme-chip" data-starter="encouragement">Good Luck</button>
+            <button type="button" class="theme-chip" data-starter="gratitude">Thank You</button>
+            <button type="button" class="theme-chip" data-starter="parents">Parents</button>
+            <button type="button" class="theme-chip" data-starter="missyou">Miss You</button>
+            <button type="button" class="theme-chip" data-starter="farewell">Farewell</button>
+            <button type="button" class="theme-chip" data-starter="apology">Apology</button>
+            <button type="button" class="theme-chip" data-starter="getwell">Get Well</button>
+            <button type="button" class="theme-chip" data-starter="condolences">Condolences</button>
+            <button type="button" class="theme-chip" data-starter="blank">Clean Blank</button>
+          </div>
+        </div>
+
+        <!-- Typography Pairing -->
+        <div class="studio-section">
+          <span class="studio-label">Typography</span>
+          <div class="swatch-grid">
+            <button type="button" class="theme-chip" data-font-pick="google-sans">Google Sans</button>
+            <button type="button" class="theme-chip" data-font-pick="sf">San Francisco</button>
+          </div>
+        </div>
+
+        <!-- Board & Paper Themes -->
+        <div class="studio-section">
+          <span class="studio-label">Board Surface</span>
+          <div class="swatch-grid">
+            <button type="button" class="theme-chip" data-board-pick="cork">Warm Cork</button>
+            <button type="button" class="theme-chip" data-board-pick="kraft">Kraft Paper</button>
+            <button type="button" class="theme-chip" data-board-pick="linen">Soft Linen</button>
+            <button type="button" class="theme-chip" data-board-pick="walnut">Dark Walnut</button>
+          </div>
+        </div>
+
+        <div class="studio-section">
+          <span class="studio-label">Letter Sheet</span>
+          <div class="swatch-grid">
+            <button type="button" class="theme-chip" data-paper-pick="blush-crumple">Blush Crumple</button>
+            <button type="button" class="theme-chip" data-paper-pick="cream-crumple">Warm Cream</button>
+            <button type="button" class="theme-chip" data-paper-pick="grid-note">Grid Note</button>
+          </div>
+        </div>
+
+        <!-- Interactive Question Controls -->
+        <div class="studio-section">
+          <span class="studio-label">Interactive Question</span>
+          <label class="toggle-line">
+            <input type="checkbox" id="opt-show-question" checked />
+            <span>Show Yes / No question on letter</span>
+          </label>
+          <label class="toggle-line">
+            <input type="checkbox" id="opt-playful-no" checked />
+            <span>Playful “No” checkbox (wiggles away on tap)</span>
+          </label>
+          <label class="toggle-line">
+            <input type="checkbox" id="opt-show-hearts" checked />
+            <span>Show decorative paper hearts</span>
+          </label>
+        </div>
+
+        <div class="studio-field-row">
+          <label class="studio-field">
+            <span class="studio-label">Recipient (Envelope Front)</span>
+            <input type="text" id="drawer-recipient" maxlength="40" placeholder="Someone Special" />
+          </label>
+          <label class="studio-field">
+            <span class="studio-label">Spotify Song URL</span>
+            <input type="url" id="drawer-spotify" placeholder="https://open.spotify.com/track/..." />
+          </label>
+        </div>
+
+        <div class="studio-field-row">
+          <label class="studio-field">
+            <span class="studio-label">“Yes” Checkbox Label</span>
+            <input type="text" id="drawer-yes-label" maxlength="18" placeholder="Yes" />
+          </label>
+          <label class="studio-field">
+            <span class="studio-label">“No” Checkbox Label</span>
+            <input type="text" id="drawer-no-label" maxlength="18" placeholder="No" />
+          </label>
+        </div>
+
+        <label class="studio-field">
+          <span class="studio-label">Reply Message When “Yes” Is Tapped</span>
+          <input type="text" id="drawer-yes-reply" maxlength="90" placeholder="You just made my whole week." />
+        </label>
+
+        <!-- Actions & Share -->
+        <div class="drawer-actions">
+          <button type="button" id="preview-envelope-btn" class="action-secondary">
+            Seal &amp; Replay Envelope
+          </button>
+          <button type="button" id="copy-share-link-btn" class="action-primary">
+            Copy Shareable Link
+          </button>
+          <button type="button" id="download-html-btn" class="action-outline">
+            Download Keepsake (.html)
+          </button>
+        </div>
+
+        <div class="share-box" id="share-box" hidden>
+          <input type="text" id="share-link-output" readonly aria-label="Shareable URL" />
+          <p class="share-note" id="share-note"></p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
