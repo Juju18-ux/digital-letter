@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "digiletter-d83a4"
+  },
+  "targets": {
+    "digiletter-d83a4": {
+      "hosting": {
+        "digiletter": [
+          "digiletter"
+        ]
+      }
+    }
+  }
+}
