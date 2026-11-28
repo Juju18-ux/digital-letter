@@ -2,6 +2,8 @@
 
 Digital Letter is a small web experience for making and sending a personal digital keepsake.
 
+Live site: [digiletter.web.app](https://digiletter.web.app)
+
 Instead of opening as a plain message, a recipient first sees a wax-sealed envelope. Breaking the seal reveals a scrapbook-style letter with photos, a handwritten-style note, decorations, an optional Spotify song, and an interactive question. It is designed for moments such as birthdays, anniversaries, weddings, graduations, thank-you notes, apologies, encouragement, and love letters.
 
 ## How it works
@@ -23,9 +25,11 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-## Deploy to Firebase Hosting
+## Firebase Hosting
 
-From this folder, deploy to the existing `digiletter` Hosting site:
+This is a static HTML/CSS/JavaScript site hosted on Firebase Hosting. The Firebase project is `digiletter-d83a4`, and the deployed Hosting site is `digiletter`.
+
+To publish an update from this folder:
 
 ```powershell
 npm install -g firebase-tools
@@ -34,4 +38,4 @@ firebase use digiletter-d83a4
 firebase deploy --only hosting:digiletter
 ```
 
-The site URL is <https://digiletter.web.app>. This project is a static front-end, so no build command is needed.
+No build command is needed. The deployment serves the contents of this folder directly at [digiletter.web.app](https://digiletter.web.app).
